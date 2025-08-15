@@ -14,10 +14,11 @@ public class ValidadorConsultaConAnticipacion implements ValidadorDeConsulta{
         var fechaConsulta = datos.fecha();
         var ahora = LocalDateTime.now();
         //Duration.between compara 2 fechas
-        var diferenciaEnMinutos = Duration.between(fechaConsulta , ahora).toMinutes();
+        var diferenciaEnMinutos = Duration.between(ahora , fechaConsulta).toMinutes();
         if (diferenciaEnMinutos < 30 ) {
             throw new ValidacionException("Las citas deben ser con un minimo de 30 minutos");
         }
+
         }
     }
 

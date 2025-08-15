@@ -1,5 +1,6 @@
 package com.example.api.infra.exceptions;
 
+import com.example.api.domain.ValidacionException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -21,4 +22,11 @@ public class GestorDeErrores {
             this(error.getField(), error.getDefaultMessage());
         }
     }
+
+
+    @ExceptionHandler(ValidacionException.class)
+    public ResponseEntity tratarErrordeValidacion(ValidacionException ex) {
+        return ResponseEntity.badRequest().body(ex.getMessage());
+    }
+
 }

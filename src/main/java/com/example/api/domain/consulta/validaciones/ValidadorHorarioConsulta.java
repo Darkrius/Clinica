@@ -17,8 +17,11 @@ public class ValidadorHorarioConsulta implements ValidadorDeConsulta{
         var horarioAntesDeApertura = fechaConsulta.getHour() < 7;
         var horarioDespuesDeCierre = fechaConsulta.getHour() > 18;
 
+        
         if (domingo || horarioAntesDeApertura || horarioDespuesDeCierre){
             throw new ValidacionException("No se puede programar una cita en este horario");
         }
     }
+
+
 }
